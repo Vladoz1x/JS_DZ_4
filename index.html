@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Електронний годинник</title>
+<style>
+  body {
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  #clock {
+    display: flex;
+  }
+  #clock img {
+    width: 50px; 
+    height: 80px;
+  }
+</style>
+</head>
+<body>
+
+<div id="clock">
+  <img id="h1" src="clock/0.gif">
+  <img id="h2" src="clock/0.gif">
+  <img src="clock/points.gif">
+  <img id="m1" src="clock/0.gif">
+  <img id="m2" src="clock/0.gif">
+  <img src="clock/points.gif">
+  <img id="s1" src="clock/0.gif">
+  <img id="s2" src="clock/0.gif">
+</div>
+
+<script>
+function updateClock() {
+  const now = new Date();
+  let h = now.getHours();
+  let m = now.getMinutes();
+  let s = now.getSeconds();
+
+  let hStr = String(h).padStart(2, '0');
+  let mStr = String(m).padStart(2, '0');
+  let sStr = String(s).padStart(2, '0');
+
+  document.getElementById('h1').src = `clock/${hStr[0]}.gif`;
+  document.getElementById('h2').src = `clock/${hStr[1]}.gif`;
+  document.getElementById('m1').src = `clock/${mStr[0]}.gif`;
+  document.getElementById('m2').src = `clock/${mStr[1]}.gif`;
+  document.getElementById('s1').src = `clock/${sStr[0]}.gif`;
+  document.getElementById('s2').src = `clock/${sStr[1]}.gif`;
+}
+
+
+setInterval(updateClock, 1000);
+
+updateClock();
+</script>
+
+</body>
+</html>
